@@ -1,0 +1,33 @@
+{
+  "schema": "nice-singbox/smart-rules",
+  "version": 1,
+  "updated": "2026-07-02",
+  "description": "Built-in smart routing rules for Nice Sing-box. Faithful export of the current in-code smart policy (internal/config/config.go smartRules()+ruleSets()). Ads are rejected; mainland-China domains and IPs go direct; everything else is proxied.",
+  "final": "proxy",
+  "ruleSets": [
+    {
+      "tag": "geosite-category-ads-all",
+      "type": "remote",
+      "format": "binary",
+      "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@rule-set/geosite-category-ads-all.srs",
+      "download_detour": "direct",
+      "action": "reject"
+    },
+    {
+      "tag": "geosite-cn",
+      "type": "remote",
+      "format": "binary",
+      "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@rule-set/geosite-cn.srs",
+      "download_detour": "direct",
+      "outbound": "direct"
+    },
+    {
+      "tag": "geoip-cn",
+      "type": "remote",
+      "format": "binary",
+      "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geoip@rule-set/geoip-cn.srs",
+      "download_detour": "direct",
+      "outbound": "direct"
+    }
+  ]
+}
